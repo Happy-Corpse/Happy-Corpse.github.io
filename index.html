@@ -59,7 +59,9 @@
     .publication-list li { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 20px; align-items: start; padding: 19px 0 21px; border-bottom: 1px solid var(--rule); }
     .publication-list li:first-child { padding-top: 0; }
     .publication-list li:last-child { border-bottom: 0; }
-    .paper-thumb { display: block; width: 144px; height: 90px; object-fit: cover; border-radius: 3px; }
+    .publication-list li.no-thumbnail { grid-template-columns: 1fr; }
+    .paper-thumb-link { display: block; width: 144px; height: 90px; }
+    .paper-thumb { display: block; width: 100%; height: 100%; object-fit: contain; border: 1px solid var(--rule); border-radius: 3px; background: #fff; }
     .paper-details { min-width: 0; }
     .publication-list h3 { font-size: 1.05rem; font-weight: 650; }
     .publication-list h3 a { text-decoration: none; }
@@ -87,13 +89,13 @@
       .intro { padding-block: 46px 44px; }
       .content-section { padding-block: 28px 34px; }
       .publication-list li { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
-      .paper-thumb { width: 104px; height: 65px; }
+      .paper-thumb-link { width: 104px; height: 65px; }
       .entry { display: block; }
       .dates { display: block; margin-top: 3px; text-align: left; }
     }
     @media (max-width: 420px) {
-      .publication-list li { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
-      .paper-thumb { width: 88px; height: 55px; }
+      .publication-list li { grid-template-columns: 1fr; gap: 10px; }
+      .paper-thumb-link { width: 120px; height: 75px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -142,8 +144,7 @@
       <h2 id="publications-title">Publications</h2>
       <p class="section-note">* Equal contribution &nbsp;·&nbsp; # Corresponding author. For a complete and current list, see <a href="https://scholar.google.com/citations?user=2t1XBx8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
       <ul class="publication-list">
-        <li>
-          <img class="paper-thumb" src="assets/papers/sepa.svg" width="160" height="100" loading="lazy" alt="Diagram of evolving data tasks and adjustable difficulty">
+        <li class="no-thumbnail">
           <div class="paper-details">
             <h3>SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents</h3>
             <p class="authors"><strong>Han Zhu</strong>, Yuanfeng Song, Xing Chen, Chengkun Cai, Shuaishuai Gong</p>
@@ -152,7 +153,7 @@
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/mint.svg" width="160" height="100" loading="lazy" alt="Diagram of images and dialogue feeding into a safety shield">
+          <a class="paper-thumb-link" href="assets/papers/mint.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from Towards Multi-modal Multi-turn Safety: From Agentic Interaction to Strategic Alignment"><img class="paper-thumb" src="assets/papers/mint.webp" width="144" height="90" loading="lazy" alt="Figure 1 from Towards Multi-modal Multi-turn Safety: From Agentic Interaction to Strategic Alignment"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2026.emnlp-main.2239/" target="_blank" rel="noopener noreferrer">Towards Multi-modal Multi-turn Safety: From Agentic Interaction to Strategic Alignment</a></h3>
             <p class="authors"><strong>Han Zhu<sup>*</sup></strong>, Jiale Chen<sup>*</sup>, Chengkun Cai, Shengjie Sun, Haoran Li, Yujin Zhou, Chi-Min Chan, Pengcheng Wen, Lei Li, Yike Guo, Sirui Han<sup>#</sup></p>
@@ -161,16 +162,16 @@
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/cross-modal.svg" width="160" height="100" loading="lazy" alt="Diagram of risks crossing between text and image modalities">
+          <a class="paper-thumb-link" href="assets/papers/cross-modal.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from Cross-Modal Emergent Misalignment Through Narrow-Domain Fine-Tuning"><img class="paper-thumb" src="assets/papers/cross-modal.webp" width="144" height="90" loading="lazy" alt="Figure 1 from Cross-Modal Emergent Misalignment Through Narrow-Domain Fine-Tuning"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2026.emnlp-main.2241/" target="_blank" rel="noopener noreferrer">Cross-Modal Emergent Misalignment Through Narrow-Domain Fine-Tuning</a></h3>
-            <p class="authors"><strong>Han Zhu</strong>, Chengkun Cai, Pengcheng Wen, Yanxu Zhu, Jagmohan Chauhan, Lei Li, Yike Guo, Sirui Han</p>
+            <p class="authors"><strong>Han Zhu<sup>*</sup></strong>, Chengkun Cai<sup>*</sup>, Pengcheng Wen, Yanxu Zhu, Jagmohan Chauhan, Lei Li, Yike Guo, Sirui Han<sup>#</sup></p>
             <p class="venue">EMNLP 2026</p>
             <p class="paper-summary">Investigates whether narrow-domain fine-tuning can produce unsafe behavior across text and visual modalities. Its experiments identify cross-modal transfer and point to the language-model backbone as a key source of vulnerability.</p>
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/safemt.svg" width="160" height="100" loading="lazy" alt="Diagram of a multi-turn conversation protected by a safety shield">
+          <a class="paper-thumb-link" href="assets/papers/safemt.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from SafeMT: Multi-turn Safety for Multimodal Language Models"><img class="paper-thumb" src="assets/papers/safemt.webp" width="144" height="90" loading="lazy" alt="Figure 1 from SafeMT: Multi-turn Safety for Multimodal Language Models"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2026.acl-long.1920/" target="_blank" rel="noopener noreferrer">SafeMT: Multi-turn Safety for Multimodal Language Models</a></h3>
             <p class="authors"><strong>Han Zhu<sup>*</sup></strong>, Juntao Dai<sup>*</sup>, Jiaming Ji, Haoran Li, Chengkun Cai, Pengcheng Wen, Chi-Min Chan, Boyuan Chen, Yaodong Yang, Sirui Han<sup>#</sup>, Yike Guo</p>
@@ -179,7 +180,7 @@
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/prmbench.svg" width="160" height="100" loading="lazy" alt="Diagram of a visual reasoning chain with an identified error">
+          <a class="paper-thumb-link" href="assets/papers/prmbench.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from Benchmarking Fine-Grained Error Detection in Multimodal Reasoning"><img class="paper-thumb" src="assets/papers/prmbench.webp" width="144" height="90" loading="lazy" alt="Figure 1 from Benchmarking Fine-Grained Error Detection in Multimodal Reasoning"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2026.acl-long.2068/" target="_blank" rel="noopener noreferrer">Benchmarking Fine-Grained Error Detection in Multimodal Reasoning</a></h3>
             <p class="authors">Chi-Min Chan<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Chunyang Jiang, Jiaming Ji, Juntao Dai, Wei Xue, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
@@ -188,7 +189,7 @@
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/pasta.svg" width="160" height="100" loading="lazy" alt="Risk curve over an agent trajectory with an intervention window">
+          <a class="paper-thumb-link" href="assets/papers/pasta.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety"><img class="paper-thumb" src="assets/papers/pasta.webp" width="144" height="90" loading="lazy" alt="Figure 1 from PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2026.emnlp-main.2281/" target="_blank" rel="noopener noreferrer">PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety</a></h3>
             <p class="authors">Jiapeng Sun<sup>*</sup>, Yujin Zhou<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Pengcheng Wen, Jiayi Zhou, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
@@ -197,7 +198,7 @@
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/safelaw.svg" width="160" height="100" loading="lazy" alt="Legal balance scales representing risk levels in a safety benchmark">
+          <a class="paper-thumb-link" href="assets/papers/safelaw.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from SafeLawBench: Towards Safe Alignment of Large Language Models"><img class="paper-thumb" src="assets/papers/safelaw.webp" width="144" height="90" loading="lazy" alt="Figure 1 from SafeLawBench: Towards Safe Alignment of Large Language Models"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2025.findings-acl.721/" target="_blank" rel="noopener noreferrer">SafeLawBench: Towards Safe Alignment of Large Language Models</a></h3>
             <p class="authors">Chuxue Cao<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Jiaming Ji, Qichao Sun, Zhenghao Zhu, Yinyu Wu, Juntao Dai, Yaodong Yang, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
@@ -206,7 +207,7 @@
           </div>
         </li>
         <li>
-          <img class="paper-thumb" src="assets/papers/legal.svg" width="160" height="100" loading="lazy" alt="Step-by-step legal reasoning with verification and correction">
+          <a class="paper-thumb-link" href="assets/papers/legal.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 from LegalReasoner: Step-wised Verification-Correction for Legal Judgment Reasoning"><img class="paper-thumb" src="assets/papers/legal.webp" width="144" height="90" loading="lazy" alt="Figure 1 from LegalReasoner: Step-wised Verification-Correction for Legal Judgment Reasoning"></a>
           <div class="paper-details">
             <h3><a href="https://aclanthology.org/2025.acl-long.361/" target="_blank" rel="noopener noreferrer">LegalReasoner: Step-wised Verification-Correction for Legal Judgment Reasoning</a></h3>
             <p class="authors">Weijie Shi<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Jiaming Ji, Mengze Li, Jipeng Zhang, Ruiyuan Zhang, Jia Zhu, Jiajie Xu, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>

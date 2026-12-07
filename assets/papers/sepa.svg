@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">
-  <rect x="0.5" y="0.5" width="159" height="99" rx="3" fill="#f8fafb" stroke="#dce3e8"/>
-  <text x="11" y="20" fill="#3b5f76" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".4">SEPA</text>
-  <rect x="13" y="38" width="26" height="10" rx="2" fill="#b5cbd8"/><rect x="13" y="52" width="26" height="10" rx="2" fill="#8fb0c3"/><rect x="13" y="66" width="26" height="10" rx="2" fill="#638ba3"/>
-  <path d="M44 57h26m-5-5 5 5-5 5" fill="none" stroke="#7b98aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="93" cy="57" r="20" fill="#e6eef2" stroke="#8aa8b8" stroke-width="2"/><path d="M85 54a10 10 0 0 1 17-2m1 8a10 10 0 0 1-17 2" fill="none" stroke="#648da4" stroke-width="2" stroke-linecap="round"/><path d="m100 48 3 4-5 1m-11 12-3-4 5-1" fill="none" stroke="#648da4" stroke-width="1.7" stroke-linejoin="round"/>
-  <path d="M117 57h25m-5-5 5 5-5 5" fill="none" stroke="#7b98aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="131" y="72" width="4" height="9" fill="#b5cbd8"/><rect x="137" y="66" width="4" height="15" fill="#8fb0c3"/><rect x="143" y="59" width="4" height="22" fill="#638ba3"/>
-</svg>
