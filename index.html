@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Han Zhu is a PhD student at HKUST researching AI safety, multimodal large language models, and trustworthy AI systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Han Zhu | Academic Homepage">
+  <meta property="og:description" content="Research in AI safety, multimodal language models, and trustworthy AI.">
+  <meta property="og:url" content="https://happy-corpse.github.io/">
+  <link rel="canonical" href="https://happy-corpse.github.io/">
+  <title>Han Zhu | Academic Homepage</title>
+  <style>
+    :root {
+      --text: #25313c;
+      --muted: #596773;
+      --link: #245e86;
+      --rule: #dce3e8;
+      --max-width: 900px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #153e60; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .wrap { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 10; padding: 8px 12px; background: #fff; }
+    .skip-link:focus { top: 12px; }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; }
+    .site-name { color: var(--text); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    .site-nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+    .site-nav a:hover { color: var(--link); text-decoration: underline; }
+    main section[id] { scroll-margin-top: 24px; }
+    .intro { padding-block: 66px 58px; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.025em; }
+    h1 { margin: 0 0 4px; font-size: clamp(2.8rem, 7vw, 4rem); line-height: 1.15; }
+    .role { margin: 0 0 25px; color: var(--muted); font-size: 1.1rem; }
+    .intro-text { max-width: 760px; margin: 0 0 18px; font-size: 1.06rem; }
+    .profile-links { display: flex; flex-wrap: wrap; gap: 5px 20px; font-size: 15px; }
+    .content-section { padding-block: 34px 42px; border-top: 1px solid var(--rule); }
+    h2 { margin: 0 0 18px; font-size: 1.8rem; line-height: 1.25; }
+    h3 { margin: 0; font-size: 1rem; line-height: 1.5; }
+    p { margin-top: 0; }
+    .research-copy { max-width: 780px; margin-bottom: 0; }
+    .interests { margin: 15px 0 0; padding-left: 20px; color: var(--muted); }
+    .interests li { padding-left: 3px; }
+    .section-note { margin: -8px 0 24px; color: var(--muted); font-size: 14px; }
+    .publication-list { list-style: none; margin: 0; padding: 0; }
+    .publication-list li { padding: 17px 0 19px; border-bottom: 1px solid var(--rule); }
+    .publication-list li:first-child { padding-top: 0; }
+    .publication-list li:last-child { border-bottom: 0; }
+    .publication-list h3 { font-size: 1.05rem; font-weight: 650; }
+    .publication-list h3 a { text-decoration: none; }
+    .publication-list h3 a:hover { text-decoration: underline; }
+    .authors, .venue { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+    .authors { color: var(--muted); }
+    .authors strong { color: var(--text); font-weight: 650; }
+    .venue { color: #465560; font-style: italic; }
+    .entry { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .entry:first-of-type { padding-top: 0; }
+    .entry:last-child { border-bottom: 0; }
+    .entry h3 { font-weight: 650; }
+    .entry p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+    .dates { flex: none; color: var(--muted); font-size: 14px; white-space: nowrap; text-align: right; }
+    .contact-line { margin: 0; }
+    .site-footer { margin-top: 12px; border-top: 1px solid var(--rule); }
+    .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-block: 22px; color: var(--muted); font-size: 13px; }
+    .site-footer a { color: var(--muted); }
+    @media (max-width: 650px) {
+      .wrap { width: min(var(--max-width), calc(100% - 32px)); }
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 6px; padding-block: 13px; }
+      .site-nav { gap: 4px 17px; }
+      .intro { padding-block: 46px 44px; }
+      .content-section { padding-block: 28px 34px; }
+      .entry { display: block; }
+      .dates { display: block; margin-top: 3px; text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-name" href="#top">Han Zhu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro wrap" id="top" aria-labelledby="page-title">
+      <h1 id="page-title">Han Zhu</h1>
+      <p class="role">PhD Student in AI, Hong Kong University of Science and Technology</p>
+      <p class="intro-text">I am a PhD student in the Individualized Interdisciplinary Program (AI) at HKUST. My research focuses on AI safety and multimodal large language models, with recent work on multi-turn safety, cross-modal misalignment, and the evaluation of AI agents and reasoning.</p>
+      <div class="profile-links" aria-label="Profiles">
+        <a href="mailto:hzhubo@connect.ust.hk">Email</a>
+        <a href="https://scholar.google.com/citations?user=2t1XBx8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://github.com/Happy-Corpse" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/han-zhu-932b98227/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://orcid.org/0009-0008-0515-5614" target="_blank" rel="noopener noreferrer">ORCID</a>
+      </div>
+    </section>
+
+    <section class="content-section wrap" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <p class="research-copy">My work studies the safety and reliability of AI systems in settings that go beyond a single text prompt. Current interests include:</p>
+      <ul class="interests">
+        <li>Safety of multimodal and multi-turn language models</li>
+        <li>Agent safety and evaluation of reasoning processes</li>
+        <li>Trustworthy AI in legal and domain-specific applications</li>
+      </ul>
+    </section>
+
+    <section class="content-section wrap" id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Selected Publications</h2>
+      <p class="section-note">For a complete and current list, see <a href="https://scholar.google.com/citations?user=2t1XBx8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+      <ul class="publication-list">
+        <li>
+          <h3>SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents</h3>
+          <p class="authors"><strong>Han Zhu</strong>, Yuanfeng Song, Xing Chen, Chengkun Cai, Shuaishuai Gong</p>
+          <p class="venue">AAAI 2027 · Accepted</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2026.emnlp-main.2239/" target="_blank" rel="noopener noreferrer">Towards Multi-modal Multi-turn Safety: From Agentic Interaction to Strategic Alignment</a></h3>
+          <p class="authors"><strong>Han Zhu</strong>, Jiale Chen, Chengkun Cai, et al.</p>
+          <p class="venue">EMNLP 2026</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2026.emnlp-main.2241/" target="_blank" rel="noopener noreferrer">Cross-Modal Emergent Misalignment Through Narrow-Domain Fine-Tuning</a></h3>
+          <p class="authors"><strong>Han Zhu</strong>, Chengkun Cai, Pengcheng Wen, et al.</p>
+          <p class="venue">EMNLP 2026</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2026.acl-long.1920/" target="_blank" rel="noopener noreferrer">SafeMT: Multi-turn Safety for Multimodal Language Models</a></h3>
+          <p class="authors"><strong>Han Zhu</strong>, Juntao Dai, Jiaming Ji, et al.</p>
+          <p class="venue">ACL 2026</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2026.acl-long.2068/" target="_blank" rel="noopener noreferrer">Benchmarking Fine-Grained Error Detection in Multimodal Reasoning</a></h3>
+          <p class="authors">Chi-Min Chan, <strong>Han Zhu</strong>, Chunyang Jiang, et al.</p>
+          <p class="venue">ACL 2026 · Oral</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2026.emnlp-main.2281/" target="_blank" rel="noopener noreferrer">PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety</a></h3>
+          <p class="authors">Jiapeng Sun, Yujin Zhou, <strong>Han Zhu</strong>, et al.</p>
+          <p class="venue">EMNLP 2026</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2025.findings-acl.721/" target="_blank" rel="noopener noreferrer">SafeLawBench: Towards Safe Alignment of Large Language Models</a></h3>
+          <p class="authors">Chuxue Cao, <strong>Han Zhu</strong>, Jiaming Ji, et al.</p>
+          <p class="venue">Findings of ACL 2025</p>
+        </li>
+        <li>
+          <h3><a href="https://aclanthology.org/2025.acl-long.361/" target="_blank" rel="noopener noreferrer">LegalReasoner: Step-wised Verification-Correction for Legal Judgment Reasoning</a></h3>
+          <p class="authors">Weijie Shi, <strong>Han Zhu</strong>, Jiaming Ji, et al.</p>
+          <p class="venue">ACL 2025</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="content-section wrap" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="entry">
+        <div><h3>Hong Kong University of Science and Technology</h3><p>PhD Student, Individualized Interdisciplinary Program (AI)</p></div>
+        <span class="dates">2024 – Expected 2027</span>
+      </div>
+      <div class="entry">
+        <div><h3>National University of Singapore</h3><p>MSc, Data Science &amp; Machine Learning</p></div>
+        <span class="dates">2021 – 2023</span>
+      </div>
+      <div class="entry">
+        <div><h3>Queen’s University</h3><p>BSc (Honours), Mathematics · Minor in Computer Science</p></div>
+        <span class="dates">2017 – 2021</span>
+      </div>
+    </section>
+
+    <section class="content-section wrap" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="entry">
+        <div><h3>ByteDance · Intern</h3><p>LLM training and evaluation for domain-specific question answering and data agents.</p></div>
+        <span class="dates">Dec 2025 – Present</span>
+      </div>
+      <div class="entry">
+        <div><h3>HKUST · Teaching Assistant</h3><p>Video generation and artificial intelligence for financial economics.</p></div>
+        <span class="dates">Jan 2025 – Jun 2026</span>
+      </div>
+      <div class="entry">
+        <div><h3>City University of Hong Kong · Research Assistant</h3><p>Machine learning applications in cardiovascular health.</p></div>
+        <span class="dates">Apr 2023 – Aug 2024</span>
+      </div>
+    </section>
+
+    <section class="content-section wrap" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="contact-line">Email: <a href="mailto:hzhubo@connect.ust.hk">hzhubo@connect.ust.hk</a> · Hong Kong</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>© 2026 Han Zhu</span><span>Last updated December 2026</span></div>
+  </footer>
+</body>
+</html>
