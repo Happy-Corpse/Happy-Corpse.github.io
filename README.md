@@ -8,6 +8,7 @@ The homepage uses `index.html` and eight paper figures in `assets/papers/`. Ther
 
 Edit `index.html`, commit the change, and push to `master`. GitHub Pages will publish the new version automatically.
 
+- Edit `<p class="intro-text">` to change the opening biography or supervisor links.
 - Edit the paragraph under `<section id="research">` to change the Research description.
 - Each publication is one `<li>` inside `<ul class="publication-list">`. Edit its title, author names, venue, and `<p class="paper-summary">` text there. Use `<sup>*</sup>` for verified equal contribution and `<sup>#</sup>` for a verified corresponding author; leave the marker out when unverified.
 - Replace a paper thumbnail by updating its matching `.webp` file in `assets/papers/`, or change its `<img src="...">` path. The image link's `href` should point to the same file. Update its `alt` text if you use a different figure.
