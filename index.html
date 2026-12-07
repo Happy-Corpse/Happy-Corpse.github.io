@@ -59,7 +59,6 @@
     .publication-list li { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 20px; align-items: start; padding: 19px 0 21px; border-bottom: 1px solid var(--rule); }
     .publication-list li:first-child { padding-top: 0; }
     .publication-list li:last-child { border-bottom: 0; }
-    .publication-list li.no-thumbnail { grid-template-columns: 1fr; }
     .paper-thumb-link { display: block; width: 144px; height: 90px; }
     .paper-thumb { display: block; width: 100%; height: 100%; object-fit: contain; border: 1px solid var(--rule); border-radius: 3px; background: #fff; }
     .paper-details { min-width: 0; }
@@ -144,12 +143,13 @@
       <h2 id="publications-title">Publications</h2>
       <p class="section-note">* Equal contribution &nbsp;·&nbsp; # Corresponding author. For a complete and current list, see <a href="https://scholar.google.com/citations?user=2t1XBx8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
       <ul class="publication-list">
-        <li class="no-thumbnail">
+        <li>
+          <a class="paper-thumb-link" href="assets/papers/sepa.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 2 from SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents"><img class="paper-thumb" src="assets/papers/sepa.webp" width="144" height="90" loading="lazy" alt="Figure 2 from SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents"></a>
           <div class="paper-details">
             <h3>SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents</h3>
-            <p class="authors"><strong>Han Zhu</strong>, Yuanfeng Song, Xing Chen, Chengkun Cai, Shuaishuai Gong</p>
+            <p class="authors"><strong>Han Zhu</strong>, Yuanfeng Song<sup>#</sup>, Xing Chen, Chengkun Cai, Shuaishuai Gong<sup>#</sup></p>
             <p class="venue">AAAI 2027 · Accepted</p>
-            <p class="paper-summary">This work proposes a self-evolving training framework for data preprocessing agents, with controllable task difficulty.</p>
+            <p class="paper-summary">Introduces SEPA, a self-evolving training framework in which a proposer, verifier, and solver generate and use data preprocessing tasks. A dual-gated Bayesian scheduler adjusts task difficulty based on question validity and solver success, while a tool-efficiency reward encourages concise execution.</p>
           </div>
         </li>
         <li>
