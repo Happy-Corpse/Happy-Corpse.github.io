@@ -56,9 +56,11 @@
     .interests li { padding-left: 3px; }
     .section-note { margin: -8px 0 24px; color: var(--muted); font-size: 14px; }
     .publication-list { list-style: none; margin: 0; padding: 0; }
-    .publication-list li { padding: 17px 0 19px; border-bottom: 1px solid var(--rule); }
+    .publication-list li { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 20px; align-items: start; padding: 19px 0 21px; border-bottom: 1px solid var(--rule); }
     .publication-list li:first-child { padding-top: 0; }
     .publication-list li:last-child { border-bottom: 0; }
+    .paper-thumb { display: block; width: 144px; height: 90px; object-fit: cover; border-radius: 3px; }
+    .paper-details { min-width: 0; }
     .publication-list h3 { font-size: 1.05rem; font-weight: 650; }
     .publication-list h3 a { text-decoration: none; }
     .publication-list h3 a:hover { text-decoration: underline; }
@@ -66,6 +68,8 @@
     .authors { color: var(--muted); }
     .authors strong { color: var(--text); font-weight: 650; }
     .venue { color: #465560; font-style: italic; }
+    .paper-summary { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .authors sup { font-size: .7em; line-height: 0; }
     .entry { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
     .entry:first-of-type { padding-top: 0; }
     .entry:last-child { border-bottom: 0; }
@@ -82,8 +86,14 @@
       .site-nav { gap: 4px 17px; }
       .intro { padding-block: 46px 44px; }
       .content-section { padding-block: 28px 34px; }
+      .publication-list li { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+      .paper-thumb { width: 104px; height: 65px; }
       .entry { display: block; }
       .dates { display: block; margin-top: 3px; text-align: left; }
+    }
+    @media (max-width: 420px) {
+      .publication-list li { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+      .paper-thumb { width: 88px; height: 55px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -120,7 +130,7 @@
 
     <section class="content-section wrap" id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research</h2>
-      <p class="research-copy">My work studies the safety and reliability of AI systems in settings that go beyond a single text prompt. Current interests include:</p>
+      <p class="research-copy">My research asks how AI systems can remain safe and reliable when they interpret images, hold extended conversations, or act over multiple steps. I develop benchmarks that reveal failures in multimodal reasoning and agent behavior, then study training and monitoring methods that address those failures. Recent work examines multi-turn safety alignment, cross-modal risks, timely intervention in agent trajectories, and data preprocessing agents.</p>
       <ul class="interests">
         <li>AI Safety</li>
         <li>Multi-modal LLMs</li>
@@ -130,47 +140,79 @@
 
     <section class="content-section wrap" id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Publications</h2>
-      <p class="section-note">For a complete and current list, see <a href="https://scholar.google.com/citations?user=2t1XBx8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+      <p class="section-note">* Equal contribution &nbsp;·&nbsp; # Corresponding author. For a complete and current list, see <a href="https://scholar.google.com/citations?user=2t1XBx8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
       <ul class="publication-list">
         <li>
-          <h3>SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents</h3>
-          <p class="authors"><strong>Han Zhu</strong>, Yuanfeng Song, Xing Chen, Chengkun Cai, Shuaishuai Gong</p>
-          <p class="venue">AAAI 2027 · Accepted</p>
+          <img class="paper-thumb" src="assets/papers/sepa.svg" width="160" height="100" loading="lazy" alt="Diagram of evolving data tasks and adjustable difficulty">
+          <div class="paper-details">
+            <h3>SEPA: A Self-Evolving Training Framework with Controllable Difficulty for Data Preprocessing Agents</h3>
+            <p class="authors"><strong>Han Zhu</strong>, Yuanfeng Song, Xing Chen, Chengkun Cai, Shuaishuai Gong</p>
+            <p class="venue">AAAI 2027 · Accepted</p>
+            <p class="paper-summary">This work proposes a self-evolving training framework for data preprocessing agents, with controllable task difficulty.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2026.emnlp-main.2239/" target="_blank" rel="noopener noreferrer">Towards Multi-modal Multi-turn Safety: From Agentic Interaction to Strategic Alignment</a></h3>
-          <p class="authors"><strong>Han Zhu</strong>, Jiale Chen, Chengkun Cai, et al.</p>
-          <p class="venue">EMNLP 2026</p>
+          <img class="paper-thumb" src="assets/papers/mint.svg" width="160" height="100" loading="lazy" alt="Diagram of images and dialogue feeding into a safety shield">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2026.emnlp-main.2239/" target="_blank" rel="noopener noreferrer">Towards Multi-modal Multi-turn Safety: From Agentic Interaction to Strategic Alignment</a></h3>
+            <p class="authors"><strong>Han Zhu<sup>*</sup></strong>, Jiale Chen<sup>*</sup>, Chengkun Cai, Shengjie Sun, Haoran Li, Yujin Zhou, Chi-Min Chan, Pengcheng Wen, Lei Li, Yike Guo, Sirui Han<sup>#</sup></p>
+            <p class="venue">EMNLP 2026</p>
+            <p class="paper-summary">Introduces MINT-Safe, a multimodal multi-turn dialogue dataset built through agent interactions, and TAD-Align, a turn-aware safety alignment method. The method focuses optimization on dialogue turns where safety behavior is inconsistent.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2026.emnlp-main.2241/" target="_blank" rel="noopener noreferrer">Cross-Modal Emergent Misalignment Through Narrow-Domain Fine-Tuning</a></h3>
-          <p class="authors"><strong>Han Zhu</strong>, Chengkun Cai, Pengcheng Wen, et al.</p>
-          <p class="venue">EMNLP 2026</p>
+          <img class="paper-thumb" src="assets/papers/cross-modal.svg" width="160" height="100" loading="lazy" alt="Diagram of risks crossing between text and image modalities">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2026.emnlp-main.2241/" target="_blank" rel="noopener noreferrer">Cross-Modal Emergent Misalignment Through Narrow-Domain Fine-Tuning</a></h3>
+            <p class="authors"><strong>Han Zhu</strong>, Chengkun Cai, Pengcheng Wen, Yanxu Zhu, Jagmohan Chauhan, Lei Li, Yike Guo, Sirui Han</p>
+            <p class="venue">EMNLP 2026</p>
+            <p class="paper-summary">Investigates whether narrow-domain fine-tuning can produce unsafe behavior across text and visual modalities. Its experiments identify cross-modal transfer and point to the language-model backbone as a key source of vulnerability.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2026.acl-long.1920/" target="_blank" rel="noopener noreferrer">SafeMT: Multi-turn Safety for Multimodal Language Models</a></h3>
-          <p class="authors"><strong>Han Zhu</strong>, Juntao Dai, Jiaming Ji, et al.</p>
-          <p class="venue">ACL 2026</p>
+          <img class="paper-thumb" src="assets/papers/safemt.svg" width="160" height="100" loading="lazy" alt="Diagram of a multi-turn conversation protected by a safety shield">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2026.acl-long.1920/" target="_blank" rel="noopener noreferrer">SafeMT: Multi-turn Safety for Multimodal Language Models</a></h3>
+            <p class="authors"><strong>Han Zhu<sup>*</sup></strong>, Juntao Dai<sup>*</sup>, Jiaming Ji, Haoran Li, Chengkun Cai, Pengcheng Wen, Chi-Min Chan, Boyuan Chen, Yaodong Yang, Sirui Han<sup>#</sup>, Yike Guo</p>
+            <p class="venue">ACL 2026</p>
+            <p class="paper-summary">Introduces SafeMT, a benchmark of 10,000 multimodal dialogue examples spanning 17 scenarios and four jailbreak methods. It shows how attack risk rises in longer conversations and evaluates a dialogue safety moderator.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2026.acl-long.2068/" target="_blank" rel="noopener noreferrer">Benchmarking Fine-Grained Error Detection in Multimodal Reasoning</a></h3>
-          <p class="authors">Chi-Min Chan, <strong>Han Zhu</strong>, Chunyang Jiang, et al.</p>
-          <p class="venue">ACL 2026 · Oral</p>
+          <img class="paper-thumb" src="assets/papers/prmbench.svg" width="160" height="100" loading="lazy" alt="Diagram of a visual reasoning chain with an identified error">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2026.acl-long.2068/" target="_blank" rel="noopener noreferrer">Benchmarking Fine-Grained Error Detection in Multimodal Reasoning</a></h3>
+            <p class="authors">Chi-Min Chan<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Chunyang Jiang, Jiaming Ji, Juntao Dai, Wei Xue, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
+            <p class="venue">ACL 2026 · Oral</p>
+            <p class="paper-summary">Introduces PRMBench-V to test whether multimodal process reward models can spot errors in intermediate reasoning steps. Its 8,163 cases cover nine error types and expose a substantial gap in fine-grained error detection.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2026.emnlp-main.2281/" target="_blank" rel="noopener noreferrer">PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety</a></h3>
-          <p class="authors">Jiapeng Sun, Yujin Zhou, <strong>Han Zhu</strong>, et al.</p>
-          <p class="venue">EMNLP 2026</p>
+          <img class="paper-thumb" src="assets/papers/pasta.svg" width="160" height="100" loading="lazy" alt="Risk curve over an agent trajectory with an intervention window">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2026.emnlp-main.2281/" target="_blank" rel="noopener noreferrer">PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety</a></h3>
+            <p class="authors">Jiapeng Sun<sup>*</sup>, Yujin Zhou<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Pengcheng Wen, Jiayi Zhou, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
+            <p class="venue">EMNLP 2026</p>
+            <p class="paper-summary">Introduces PASTABench to evaluate when an agent safety monitor should intervene during a multi-step trajectory. Its 1,139 trajectories test hazard anticipation, intervention timing, and risk attribution.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2025.findings-acl.721/" target="_blank" rel="noopener noreferrer">SafeLawBench: Towards Safe Alignment of Large Language Models</a></h3>
-          <p class="authors">Chuxue Cao, <strong>Han Zhu</strong>, Jiaming Ji, et al.</p>
-          <p class="venue">Findings of ACL 2025</p>
+          <img class="paper-thumb" src="assets/papers/safelaw.svg" width="160" height="100" loading="lazy" alt="Legal balance scales representing risk levels in a safety benchmark">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2025.findings-acl.721/" target="_blank" rel="noopener noreferrer">SafeLawBench: Towards Safe Alignment of Large Language Models</a></h3>
+            <p class="authors">Chuxue Cao<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Jiaming Ji, Qichao Sun, Zhenghao Zhu, Yinyu Wu, Juntao Dai, Yaodong Yang, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
+            <p class="venue">Findings of ACL 2025</p>
+            <p class="paper-summary">Introduces SafeLawBench, a legally grounded benchmark that organizes LLM safety risks into three levels. It combines multiple-choice and open-ended tasks to evaluate safety reasoning and refusal behavior.</p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://aclanthology.org/2025.acl-long.361/" target="_blank" rel="noopener noreferrer">LegalReasoner: Step-wised Verification-Correction for Legal Judgment Reasoning</a></h3>
-          <p class="authors">Weijie Shi, <strong>Han Zhu</strong>, Jiaming Ji, et al.</p>
-          <p class="venue">ACL 2025</p>
+          <img class="paper-thumb" src="assets/papers/legal.svg" width="160" height="100" loading="lazy" alt="Step-by-step legal reasoning with verification and correction">
+          <div class="paper-details">
+            <h3><a href="https://aclanthology.org/2025.acl-long.361/" target="_blank" rel="noopener noreferrer">LegalReasoner: Step-wised Verification-Correction for Legal Judgment Reasoning</a></h3>
+            <p class="authors">Weijie Shi<sup>*</sup>, <strong>Han Zhu<sup>*</sup></strong>, Jiaming Ji, Mengze Li, Jipeng Zhang, Ruiyuan Zhang, Jia Zhu, Jiajie Xu, Sirui Han<sup>#</sup>, Yike Guo<sup>#</sup></p>
+            <p class="venue">ACL 2025</p>
+            <p class="paper-summary">Introduces LegalReasoner, which checks and corrects each step of legal judgment reasoning. It also releases LegalHK, a dataset of 58,130 Hong Kong court cases with structured reasoning annotations.</p>
+          </div>
         </li>
       </ul>
     </section>
@@ -217,3 +259,4 @@
   </footer>
 </body>
 </html>
+

@@ -2,10 +2,16 @@
 
 Source for [happy-corpse.github.io](https://happy-corpse.github.io/).
 
-The homepage is a single, self-contained `index.html` file. There is no build step or external asset dependency. GitHub Pages publishes it from the repository root. The `.nojekyll` file tells GitHub Pages to serve the static page directly. The older Academic Pages template files remain in this repository but are not used by the homepage.
+The homepage uses `index.html` and eight small SVG thumbnails in `assets/papers/`. There is no build step. GitHub Pages publishes the files from the repository root. The `.nojekyll` file tells GitHub Pages to serve the static page directly. The older Academic Pages template files remain in this repository but are not used by the homepage.
 
 ## Update the site
 
 Edit `index.html`, commit the change, and push to `master`. GitHub Pages will publish the new version automatically.
+
+- Edit the paragraph under `<section id="research">` to change the Research description.
+- Each publication is one `<li>` inside `<ul class="publication-list">`. Edit its title, author names, venue, and `<p class="paper-summary">` text there. Use `<sup>*</sup>` for verified equal contribution and `<sup>#</sup>` for a verified corresponding author; leave the marker out when unverified.
+- Replace a paper thumbnail by editing its matching file in `assets/papers/`, or change the `<img src="...">` path. Update its `alt` text to describe the new image.
+
+The thumbnails are original topic diagrams, not figures copied from the papers. The paper summaries and author markers for published papers were checked against the ACL Anthology pages and PDFs. No author-role marker is shown where a public source could not be verified.
 
 The academic details were checked against Han Zhu's December 2026 CV. The selected publication links point to the ACL Anthology. The public page intentionally omits the phone number in the CV.
